@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Playlist Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Centers elements horizontally */
+            align-items: center; /* Centers elements vertically */
+            text-align: center; /* Centers text within items */
+            gap: 2rem; /* Adds spacing between the items */
+            padding: 2.5rem;
+            background-color: transparent;
+            color: white;
+            font-family: Arial, sans-serif;
+            border: 1px solid white;
+          }
+          
+          .footer-aside {
+            flex: 1;
+            max-width: 250px;
+            margin-bottom: 1rem;
+          }
+          
+          .footer-aside svg {
+            margin-bottom: 1rem;
+            fill: white;
+          }
+          
+          .footer-aside p {
+            font-size: 16.1px; /* 15% increase from the original 14px */
+            line-height: 1.5;
+          }
+          
+          .footer-nav {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 1rem;
+          }
+          
+          .footer-nav h6 {
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 17.25px; /* 15% increase from the default size */
+          }
+          
+          .footer-nav a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-size: 16.1px; /* 15% increase from the original 14px */
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+            transition: text-decoration 0.3s ease;
+          }
+          
+          .footer-nav a:hover {
+            color: #ddd;
+            text-decoration: underline;
+          }
+          
+          /* Spacing adjustments for better alignment */
+          .footer-aside,
+          .footer-nav {
+            align-items: center;
+          }
+        
+        
+        .music-item {
+            transition: all 0.3s ease;
+        }
+        .checkbox-plus::before {
+            content: "+";
+            font-weight: bold;
+        }
+        .checkbox-checked::before {
+            content: "✓";
+        }
+        .music-item {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(0px);
+            background:transparent;
+            transition: all 0.3s ease;
+        }
+        .music-item:hover {
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+        .checkbox-plus::before {
+            content: "+";
+            font-weight: bold;
+        }
+        .checkbox-checked::before {
+            content: "✓";
+        }
+        .header-section {
+            background: transparent;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen min-w-screen bg-fixed w-full" style="background-image: url('https://wallpaperaccess.com/full/5023376.jpg');" role="img" aria-label="Scenic background image">
+
+    <header class="header-section fixed top-0 w-full z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Left Side - Back Button -->
+                <button onclick="history.back()" class="px-4 py-2 rounded-full hover:bg-gray-700/60 transition-all flex items-center text-white border-2 border-gray-200">
+                    <i class="fas fa-chevron-left"></i>
+                    
+                </button>
+
+                <!-- Right Side - Logo and Company Name -->
+                <div class="flex items-center space-x-4">
+                    <span class="text-xl font-bold">Obolo Music</span>
+                    <img src="sm_5ad31d9cade5b-removebg-preview.png" alt="Company Logo" class="h-12 w-12 rounded-full object-cover ring-2 ring-green-500/50 bg-gray-100">
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Add Playlist CTA -->
+        <div class="text-center mb-12 mt-24">
+            <h2 class="text-3xl font-bold mb-4 text-white">Create Your Playlist</h2>
+            <button id="toggleMusicList" class="px-6 py-3 bg-green-500 text-white rounded-full hover:bg-green-600 transition-all">
+                Add Playlist <i class="fas fa-plus ml-2"></i>
+            </button>
+            <p class="mt-4 text-gray-400">Click the button to start adding songs to your playlist</p>
+        </div>
+
+        <!-- Music List (Initially Hidden) -->
+        <div id="musicList" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Music items will be dynamically added here -->
+        </div>
+
+        <!-- Selected Playlist -->
+        <div id="playlistSection" class="mt-12 hidden">
+            <h3 class="text-2xl font-bold mb-4">Your Playlist</h3>
+            <div id="selectedTracks" class="space-y-2"></div>
+        </div>
+    </div>
+    <div id="welcome-message" class="backdrop-blur-sm">
+        <footer class="footer">
+            <aside class="footer-aside">
+             
+            <img src="sm_5ad31d9cade5b-removebg-preview.png" alt="logo" class="w-48 h-48 mb-0 ">
+              <p class="mt-0">
+                Obolo Music Studios.
+                <br />
+                exploring the depths of music
+              </p>
+            </aside>
+            <nav class="footer-nav">
+              <h6 class="text-lg font-bold mb-4">Listen & Discover</h6>
+<div class="flex flex-col space-y-3">
+    <a href="#" class="hover:text-purple-400 transition-colors">Premium Plans</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Discover Weekly</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Create Playlist</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Live Events</a>
+</div>
+            </nav>
+            <nav class="footer-nav">
+             <h6 class="text-lg font-bold mb-4">Company</h6>
+<div class="flex flex-col space-y-3">
+    <a href="#" class="hover:text-purple-400 transition-colors">Our Story</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Record Label</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Join Our Team</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">News & Updates</a>
+</div>
+            </nav>
+            <nav class="footer-nav">
+              <h6>Legal</h6>
+              <a href="#">Terms of use</a>
+              <a href="#">Privacy policy</a>
+              <a href="#">Cookie policy</a>
+            </nav>
+          </footer>
+          
+          
+          
+     </div>
+    <script>
+        // Sample music data (15+ tracks)
+        const musicData = [
+            {
+                title: "Sarkodie",
+                song: "Pain",
+                cover: "https://th.bing.com/th/id/OIP.OuhsD0T1or0smGGACbmQMQHaE8?rs=1&pid=ImgDetMain",
+                audio: "https://ia903002.us.archive.org/2/items/Sarkodiebestsongs2019/pain%20killer.mp3"
+            },
+            {
+                title: "Stonebwoy",
+                song: "Cool",
+                cover: "https://th.bing.com/th/id/OIP.LfTVZc57C0sskRrNdHUiSgHaHa?rs=1&pid=ImgDetMain",
+                audio: "https://ia800800.us.archive.org/16/items/st0n3bw0y/Stonebwoy%20-%20Can%27t%20Cool%20%20%20.mp3"
+            },
+            {
+                title: "Shatta Wale",
+                song: "Dem Confuse",
+                cover: "https://th.bing.com/th/id/R.5a9457c0699c270e8507eac4a20cafc8?rik=AXp5lmX2j2iiQQ&pid=ImgRaw&r=0",
+                audio: "https://ia801005.us.archive.org/21/items/boss_mixtape_shatta_wale_music_dancehall_2018_2109_afrobeats_9xjSO6mzs6A/shatta_wale_dem_confuse_official_video_k2coF7KxgcM.mp3"
+            },
+            {
+                title: "Pop Smoke",
+                song: "Merci Beaucoup",
+                cover: "https://th.bing.com/th/id/OIP.iQJnvWX71zs8EVS4ZzOSkAHaEG?rs=1&pid=ImgDetMain",
+                audio: "https://ia600606.us.archive.org/24/items/pop-smoke/-%20Merci%20Beaucoup.mp3"
+            },
+            {
+                title: "Roddy Ricch",
+                song: "The Box",
+                cover: "https://th.bing.com/th/id/R.3a349848dc68ae3482392aaf7e664a07?rik=8Y%2bhgSiYaq5Ywg&pid=ImgRaw&r=0",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/01.%20Roddy%20Ricch%20-%20The%20Box.mp3"
+            },
+            {
+                title: "Future",
+                song: "Life Is Good",
+                cover: "https://th.bing.com/th/id/R.9533fe25f9944e4a1cc37fd4596c8bae?rik=zAd3QlbxjEOdfA&pid=ImgRaw&r=0",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/02.%20Future%20-%20Life%20Is%20Good.mp3"
+            },
+            {
+                title: "Post Malone",
+                song: "Circles",
+                cover: "https://th.bing.com/th/id/OIP.eXhwoJd8pSYy00ZEIl8mBgHaEK?rs=1&pid=ImgDetMain",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/03.%20Post%20Malone%20-%20Circles.mp3"
+            },
+            {
+                title: "Maroon 5",
+                song: "Memories",
+                cover: "https://th.bing.com/th/id/R.2b680e91c7e88935a9b5e989dd57a2fc?rik=cb1Azqw%2b7KA1gQ&pid=ImgRaw&r=0",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/04.%20Maroon%205%20-%20Memories.mp3"
+            },
+            {
+                title: "Lewis Capaldi",
+                song: "Someone You Loved",
+                cover: "https://th.bing.com/th/id/R.8f8593ae5fb71f32d239287691e1ef99?rik=PtWFlhycqpKI6A&pid=ImgRaw&r=0",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/05.%20Lewis%20Capaldi%20-%20Someone%20You%20Loved.mp3"
+            },
+            {
+                title: "Tones and I",
+                song: "Dance Monkey",
+                cover: "https://th.bing.com/th/id/OIP.JabQxuDI_-Sj_bq_Lls17AHaFj?rs=1&pid=ImgDetMain",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/05.%20Tones%20and%20I%20-%20Dance%20Monkey.mp3"
+            },
+            {
+                title: "NLE Choppa",
+                song: "Camelot",
+                cover: "https://th.bing.com/th/id/R.23fabc81287c6cd0d60c1c5b51765ccc?rik=NL4qhapuxyTRoA&pid=ImgRaw&r=0",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/99.%20NLE%20Choppa%20-%20Camelot.mp3"
+            },
+            {
+                title: "Money Bagg Yo",
+                song: "U Played",
+                cover: "https://th.bing.com/th/id/R.76804938a2583e2a19e2666ac14361ff?rik=FSbfjAvBrCWDfQ&pid=ImgRaw&r=0",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/98.%20Moneybagg%20Yo%20-%20U%20Played%20%28feat.%20Lil%20Baby%29.mp3"
+            },
+            {
+                title: "Selena Gomez",
+                song: "Rare",
+                cover: "https://th.bing.com/th/id/R.2ec719c55d093125ebe40fcfb0bfeb68?rik=wYF4Yiz9tVVPbQ&pid=ImgRaw&r=0",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/97.%20Selena%20Gomez%20-%20Rare.mp3"
+            },
+            {
+                title: "DaniLeigh",
+                song: "Easy",
+                cover: "https://th.bing.com/th/id/OIP.ggLXsLFOm7dSCrANErdouwHaHa?rs=1&pid=ImgDetMain",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/96.%20DaniLeigh%20-%20Easy.mp3"
+            },
+            {
+                title: "Meghan Trainor",
+                song: "Nice to meet Ya",
+                cover: "https://th.bing.com/th/id/R.5eaf62f9d90ef4b10b95f60a8d0f0209?rik=cb1Azqw%2b7KA1gQ&pid=ImgRaw&r=0",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/89.%20Meghan%20Trainor%20-%20Nice%20To%20Meet%20Ya%20%28Feat.%20Nicki%20Minaj%29.mp3"
+            },
+            {
+                title: "Lil Wayne",
+                song: "Mama Mia",
+                cover: "https://th.bing.com/th/id/R.1bc79ac0b85a2aa037e3cb824e11f700?rik=ssVDKb2PwcQ2UA&pid=ImgRaw&r=0",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/87.%20Lil%20Wayne%20-%20Mama%20Mia.mp3"
+            },
+            {
+                title: "Garth Brooks",
+                song: "Dive Bar",
+                cover: "https://th.bing.com/th/id/OIP.Uwp_npOxldt1HoWOp3Pe8AHaHa?rs=1&pid=ImgDetMain",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/95.%20Garth%20Brooks%20-%20Dive%20Bar%20%28feat.%20Blake%20Shelton%29.mp3"
+            },
+            {
+                title: "Eminem",
+                song: "Godzilla",
+                cover: "https://th.bing.com/th/id/OIP.KE_wGZ3jBd3MChZov2If6gHaEK?rs=1&pid=ImgDetMain",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/20.%20Eminem%20-%20Godzilla%20%28feat.%20Juice%20WRLD%29.mp3"
+            },
+            {
+                title: "Roddy Ricch",
+                song: "High Fashion",
+                cover: "https://th.bing.com/th/id/R.bfb0677517645b717da7ff1d3cd45d5a?rik=T0VFzyV6hS0j4A&riu=http%3a%2f%2fi1.ytimg.com%2fvi%2fyntyqqSBvEA%2fmaxresdefault.jpg&ehk=6p0STw0iU83GT6wHmgNK2vkJCCWMbn8cpCtB3rYQfmo%3d&risl=&pid=ImgRaw&r=0",
+                audio: "https://dn720307.ca.archive.org/0/items/100Hits2021/21.%20Roddy%20Ricch%20-%20High%20Fashion%20%28feat.%20Mustard%29.mp3"
+            }
+        ];
+
+        // Initialize variables
+        let currentAudio = null;
+        const playlist = new Set();
+
+        // Toggle music list visibility
+        document.getElementById('toggleMusicList').addEventListener('click', () => {
+            const musicList = document.getElementById('musicList');
+            musicList.classList.toggle('hidden');
+        });
+
+        // Create music items
+        const musicList = document.getElementById('musicList');
+        musicData.forEach((track, index) => {
+            const item = document.createElement('div');
+            item.className = 'music-item bg-transparent border border-gray-900 p-4 rounded-lg hover:bg-gray-700';
+            item.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <img src="${track.cover}" alt="cover" class="w-16 h-16 object-cover rounded">
+                        <div>
+                            <p class="font-semibold">${track.title}</p>
+                            <p class="text-gray-400">${track.song}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="play-btn px-3 py-1 rounded-full hover:bg-green-500">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="checkbox-plus w-6 h-6 rounded-full border-2 border-green-500 text-green-500 hover:bg-green-500/20 transition-all"></button>
+                    </div>
+                </div>
+                <audio class="hidden" src="${track.audio}"></audio>
+            `;
+            
+            // Add event listeners
+            const playBtn = item.querySelector('.play-btn');
+            const checkbox = item.querySelector('.checkbox-plus');
+            const audio = item.querySelector('audio');
+
+            playBtn.addEventListener('click', () => togglePlay(audio, playBtn));
+            checkbox.addEventListener('click', () => toggleTrackSelection(index, checkbox));
+            
+            musicList.appendChild(item);
+        });
+
+        // Play/pause functionality
+        function togglePlay(audio, btn) {
+            if (currentAudio && currentAudio !== audio) {
+                currentAudio.pause();
+                currentAudio.parentElement.querySelector('.play-btn i').classList.replace('fa-pause', 'fa-play');
+            }
+            
+            if (audio.paused) {
+                audio.play();
+                btn.querySelector('i').classList.replace('fa-play', 'fa-pause');
+                currentAudio = audio;
+            } else {
+                audio.pause();
+                btn.querySelector('i').classList.replace('fa-pause', 'fa-play');
+            }
+        }
+
+        // Track selection
+        function toggleTrackSelection(index, checkbox) {
+            checkbox.classList.toggle('checkbox-checked');
+            checkbox.classList.toggle('bg-green-500');
+            checkbox.classList.toggle('text-white');
+            
+            if (playlist.has(index)) {
+                playlist.delete(index);
+            } else {
+                playlist.add(index);
+            }
+            
+            updatePlaylistDisplay();
+        }
+
+        // Update playlist display
+        function updatePlaylistDisplay() {
+            const playlistSection = document.getElementById('playlistSection');
+            const selectedTracks = document.getElementById('selectedTracks');
+            
+            playlistSection.classList.remove('hidden');
+            selectedTracks.innerHTML = '';
+            
+            playlist.forEach(index => {
+                const track = musicData[index];
+                const div = document.createElement('div');
+                div.className = 'bg-gray-300 border border-gray-900 backdrop-blur-sm p-3 rounded-lg flex justify-between items-center';
+                div.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <img src="${track.cover}" class="w-12 h-12 rounded" alt="cover">
+                        <div>
+                            <p class="font-bold text-lg">${track.title}</p>
+                            <p class="text-green-900 text-lg font-medium">${track.song}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="play-btn px-3 py-1 rounded-full hover:bg-green-500">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="remove-btn text-red-500 hover:text-red-400">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <audio class="hidden" src="${track.audio}"></audio>
+                `;
+                
+                // Add play button functionality to playlist items
+                const playBtn = div.querySelector('.play-btn');
+                const audio = div.querySelector('audio');
+                playBtn.addEventListener('click', () => togglePlay(audio, playBtn));
+                
+                // Remove button functionality
+                div.querySelector('.remove-btn').addEventListener('click', () => {
+                    playlist.delete(index);
+                    updatePlaylistDisplay();
+                    document.querySelectorAll('.checkbox-plus')[index].classList.remove(
+                        'checkbox-checked', 'bg-green-500', 'text-white'
+                    );
+                });
+                
+                selectedTracks.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>

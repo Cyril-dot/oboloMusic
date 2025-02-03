@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="music.css">
+    <link rel="stylesheet" href="output.css">
+    <style>
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Centers elements horizontally */
+            align-items: center; /* Centers elements vertically */
+            text-align: center; /* Centers text within items */
+            gap: 2rem; /* Adds spacing between the items */
+            padding: 2.5rem;
+            background-color: transparent;
+            color: white;
+            font-family: Arial, sans-serif;
+            border: 1px solid white;
+          }
+          
+          .footer-aside {
+            flex: 1;
+            max-width: 250px;
+            margin-bottom: 1rem;
+          }
+          
+          .footer-aside svg {
+            margin-bottom: 1rem;
+            fill: white;
+          }
+          
+          .footer-aside p {
+            font-size: 16.1px; /* 15% increase from the original 14px */
+            line-height: 1.5;
+          }
+          
+          .footer-nav {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 1rem;
+          }
+          
+          .footer-nav h6 {
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 17.25px; /* 15% increase from the default size */
+          }
+          
+          .footer-nav a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-size: 16.1px; /* 15% increase from the original 14px */
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+            transition: text-decoration 0.3s ease;
+          }
+          
+          .footer-nav a:hover {
+            color: #ddd;
+            text-decoration: underline;
+          }
+          
+          /* Spacing adjustments for better alignment */
+          .footer-aside,
+          .footer-nav {
+            align-items: center;
+          }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+        
+        .cta-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+      
+          .animated-input {
+            animation: fadeIn 0.3s ease-in-out;
+          }
+
+          @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+      
+          @keyframes bounceIn {
+            0%, 20%, 50%, 80%, 100% {
+              transform: translateY(0); 
+            }
+            40% {
+              transform: translateY(-20px); 
+            }
+            60% {
+              transform: translateY(-10px); 
+            }
+          }
+      
+          .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+          }
+      
+          .bounce-in {
+            animation: bounceIn 1.5s infinite;
+          }
+      
+          .slide-in {
+            animation: fadeIn 0.7s ease-out;
+          }
+      
+          /* Transparent background for all categories */
+          .category-card {
+            background: rgba(255, 255, 255, 0); /* Fully transparent */
+            box-shadow: none; /* No shadow */
+            border:2px solid #000;
+          }
+      
+          /* Improved hover effect */
+          .category-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); /* Soft shadow on hover */
+          }
+      
+         
+      
+          .category-card h3 {
+            font-family: 'Roboto', sans-serif; /* New font for headings */
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-transform: uppercase; /* Uppercase heading */
+            letter-spacing: 1px; /* Slight letter spacing */
+            color:white;
+          }
+      
+          .category-card p {
+            font-family: 'Georgia', serif; /* Serif font for descriptions */
+            font-size: 1rem;
+            color: #000000; /* Neutral text color */
+            font-style: italic; /* Italicize the description */
+          }
+        /* Keyframe Animations */
+    @keyframes moveText {
+        0% { transform: translateX(-100%); }
+        50% { transform: translateX(50%); }
+        100% { transform: translateX(100%); }
+      }
+  
+      @keyframes floatUp {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0); }
+      }
+  
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+  
+      /* Apply animations with reduced speed */
+      .moving-text {
+        animation: moveText 50s linear infinite; /* Slower speed */
+      }
+  
+      .moving-icon {
+        animation: floatUp 2s ease-in-out infinite; /* Slower speed */
+      }
+  
+      .spinning-icon {
+        animation: spin 20s linear infinite; /* Slower speed */
+      }
+  
+      .container {
+        width: 1200px;
+        overflow: hidden;
+      }
+    </style>
+</head>
+<body class="relative min-h-screen bg-fixed w-full" style="background-image: url('https://wallpaperaccess.com/full/5023376.jpg');" role="img" aria-label="Scenic background image">
+    <header class="flex items-center justify-between p-4 bg-transparent shadow-2xl">
+        <button onclick="history.back()" class="px-4 py-2 rounded-full hover:bg-gray-700/60 transition-all flex items-center text-white border-2 border-gray-200">
+            <i class="fas fa-chevron-left"></i>
+            
+        </button>
+        <div class="flex-1 flex justify-center">
+          <div class="relative w-full max-w-lg">
+            <input 
+              id="search-input"
+              type="text" 
+              placeholder="Search for music, artists, playlists..." 
+              class="w-full px-4 py-2 text-sm border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 animated-input"
+              oninput="performSearch()"
+              onkeypress="if(event.key === 'Enter') performSearch()">
+            <button 
+              onclick="performSearch()" 
+              class="absolute top-1/2 right-2 transform -translate-y-1/2 px-3 py-1 text-sm font-medium text-white bg-blue-500 rounded-full hover:bg-blue-600">
+              Search
+            </button>
+            <div 
+              id="search-results" 
+              class="absolute top-full left-0 w-full mt-2 bg-white border border-gray-300 rounded-md shadow-lg hidden">
+              <!-- Search results will appear here -->
+            </div>
+          </div>
+        </div>
+        <button 
+          onclick="addPlaylist()" 
+          class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-full hover:bg-blue-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Add Playlist
+        </button>
+      </header>
+
+      <section class="p-6  mb-28 mt-28">
+        <h2 class="text-3xl font-extrabold text-center mb-8 text-white">Explore Music Categories</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Pop Category -->
+          <!-- Pop -->
+<div class="category-card p-4 rounded-lg slide-in bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all">
+    <div class="flex items-center">
+        <img src="https://th.bing.com/th/id/OIP.hvnqYvsjIkn11yxsVtsdSwHaHa?rs=1&pid=ImgDetMain" alt="Pop" class="rounded-full mr-4 w-20 h-20 object-cover">
+        <h3 class="text-xl">Pop</h3>
+        <button onclick="addCategoryToPlaylist('Pop')" class="ml-auto text-blue-600 hover:text-blue-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+        </button>
+    </div>
+    <p>Discover trending pop hits and classics.</p>
+</div>
+
+<!-- Hip Hop -->
+<div class="category-card p-4 rounded-lg slide-in bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all">
+    <div class="flex items-center">
+        <img src="https://th.bing.com/th/id/OIP.Vz4KLpYkkEefdP2J-De2mwHaEo?rs=1&pid=ImgDetMain" alt="Hip Hop" class="rounded-full mr-4 w-20 h-20 object-cover">
+        <h3 class="text-xl">Hip Hop</h3>
+        <button onclick="addCategoryToPlaylist('Hip Hop')" class="ml-auto text-blue-600 hover:text-blue-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+        </button>
+    </div>
+    <p>Experience the best of rap and urban culture.</p>
+</div>
+
+<!-- Rock -->
+<div class="category-card p-4 rounded-lg slide-in bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all">
+    <div class="flex items-center">
+        <img src="https://th.bing.com/th/id/R.aca4f911477e5e1a0d1ce37f2a9abdf3?rik=FPStuFCvW5m%2fCQ&riu=http%3a%2f%2fimages4.fanpop.com%2fimage%2fphotos%2f17200000%2frock-rock-music-17211271-1280-1024.jpg&ehk=a8PagrxBs0DC6u0WjckA4J9tm4lRmQPYN9u1XwwGN5M%3d&risl=&pid=ImgRaw&r=0" alt="Rock" class="rounded-full mr-4 w-20 h-20 object-cover">
+        <h3 class="text-xl">Rock</h3>
+        <button onclick="addCategoryToPlaylist('Rock')" class="ml-auto text-blue-600 hover:text-blue-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+        </button>
+    </div>
+    <p>From classic rock to modern alternative.</p>
+</div>
+
+<!-- Electronic -->
+<div class="category-card p-4 rounded-lg slide-in bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all">
+    <div class="flex items-center">
+        <img src="https://th.bing.com/th/id/R.639d9b372abb7c9f388fd794ac04b6c3?rik=cjEmmxZu5Ny5tA&pid=ImgRaw&r=0" alt="Electronic" class="rounded-full mr-4 w-20 h-20 object-cover">
+        <h3 class="text-xl">Electronic</h3>
+        <button onclick="addCategoryToPlaylist('Electronic')" class="ml-auto text-blue-600 hover:text-blue-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+        </button>
+    </div>
+    <p>EDM, house, and electronic beats.</p>
+</div>
+
+<!-- Jazz -->
+<div class="category-card p-4 rounded-lg slide-in bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all">
+    <div class="flex items-center">
+        <img src="https://th.bing.com/th/id/R.a78736be628d93e868c9e7f43e8c353b?rik=CacUCPAalwno3w&riu=http%3a%2f%2fimages4.fanpop.com%2fimage%2fphotos%2f18900000%2fJazz-in-Neon-jazz-18994784-1600-1200.jpg&ehk=QdwtPs3LjBXd4%2bluXcyDjA5oQ5oZUB2gBY3kY3rD1SI%3d&risl=&pid=ImgRaw&r=0" alt="Jazz" class="rounded-full mr-4 w-20 h-20 object-cover">
+        <h3 class="text-xl">Jazz</h3>
+        <button onclick="addCategoryToPlaylist('Jazz')" class="ml-auto text-blue-600 hover:text-blue-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+        </button>
+    </div>
+    <p>Smooth jazz and classic improvisations.</p>
+</div>
+
+<!-- Classical -->
+<div class="category-card p-4 rounded-lg slide-in bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all">
+    <div class="flex items-center">
+        <img src="https://th.bing.com/th/id/OIP.HBfkP0r-qE9RtYWvNS5AswHaHa?rs=1&pid=ImgDetMain" alt="Classical" class="rounded-full mr-4 w-20 h-20 object-cover">
+        <h3 class="text-xl">Classical</h3>
+        <button onclick="addCategoryToPlaylist('Classical')" class="ml-auto text-blue-600 hover:text-blue-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+        </button>
+    </div>
+    <p>Timeless orchestral masterpieces.</p>
+</div>
+
+<!-- R&B -->
+<div class="category-card p-4 rounded-lg slide-in bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all">
+    <div class="flex items-center">
+        <img src="https://th.bing.com/th/id/R.8c748ea89532e8dada390753433710bf?rik=lRVk3Nn6lhqWeQ&riu=http%3a%2f%2fpm1.aminoapps.com%2f8695%2f2a12bc23eb3d906d410795d19fc64c5dfd5d8dc7r1-756-424v2_uhq.jpg&ehk=CXusCalp0IKe8WKUc2ZUqBH%2bPjVP1zvBmBJwKaEBKAA%3d&risl=&pid=ImgRaw&r=0" alt="R&B" class="rounded-full mr-4 w-20 h-20 object-cover">
+        <h3 class="text-xl">R&B</h3>
+        <button onclick="addCategoryToPlaylist('R&B')" class="ml-auto text-blue-600 hover:text-blue-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+        </button>
+    </div>
+    <p>Soulful rhythm and blues hits.</p>
+</div>
+
+<!-- Country -->
+<div class="category-card p-4 rounded-lg slide-in bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all">
+    <div class="flex items-center">
+        <img src="https://th.bing.com/th/id/OIP.EmEEt2L70AKaTpHlGlMbAgHaE6?rs=1&pid=ImgDetMain" alt="Country" class="rounded-full mr-4 w-20 h-20 object-cover">
+        <h3 class="text-xl">Country</h3>
+        <button onclick="addCategoryToPlaylist('Country')" class="ml-auto text-blue-600 hover:text-blue-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+        </button>
+    </div>
+    <p>Modern country and traditional favorites.</p>
+</div>
+
+<!-- Reggae -->
+<div class="category-card p-4 rounded-lg slide-in bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all">
+    <div class="flex items-center">
+        <img src="https://th.bing.com/th/id/OIP.v0bZDl5IdbKt1ngv_TxE3gHaHa?rs=1&pid=ImgDetMain" alt="Reggae" class="rounded-full mr-4 w-20 h-20 object-cover">
+        <h3 class="text-xl">Reggae</h3>
+        <button onclick="addCategoryToPlaylist('Reggae')" class="ml-auto text-blue-600 hover:text-blue-800">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+        </button>
+    </div>
+    <p>Island vibes and reggae rhythms.</p>
+</div>
+    
+          <!-- Rock Category -->
+          
+    
+          <!-- More categories follow the same structure with similar improvements -->
+    
+        </div>
+      </section>
+
+
+
+    <div>
+        <div class="flex justify-center items-center
+             transition-all duration-300
+            p-6">
+            <div class="container text-center space-y-6">
+              <!-- Moving Text -->
+              <h1 class="text-4xl font-bold moving-text text-black">
+                Welcome to the <span class="text-pink-400">Music Play</span> Section!
+              </h1>
+        
+              <!-- Font Awesome Icon Section -->
+              <div class="space-x-4 text-4xl">
+                <i class="fas fa-headphones-alt moving-icon text-gray-400"></i>
+                <i class="fas fa-music spinning-icon text-black"></i>
+                <i class="fas fa-volume-up moving-icon text-red-500"></i>
+              </div>
+            </div>
+          </div>
+    </div>
+    <div class="flex flex-roow justify-center items-center">
+        <div class="flex flex-col items-center justify-center gap-4 p-4">
+            <!-- Music Box 1 -->
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96  hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/OIP.OuhsD0T1or0smGGACbmQMQHaE8?rs=1&pid=ImgDetMain" alt="release1" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Sarkodie</p>
+                        <p class="text-gray-900 font-medium">Pain</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://ia903002.us.archive.org/2/items/Sarkodiebestsongs2019/pain%20killer.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 2 -->
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96   hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/OIP.LfTVZc57C0sskRrNdHUiSgHaHa?rs=1&pid=ImgDetMain" alt="release2" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Stonebwoy</p>
+                        <p class="text-gray-900 font-medium">Cool</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://ia800800.us.archive.org/16/items/st0n3bw0y/Stonebwoy%20-%20Can%27t%20Cool%20%20%20.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 3 -->
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96   hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/R.5a9457c0699c270e8507eac4a20cafc8?rik=AXp5lmX2j2iiQQ&pid=ImgRaw&r=0" alt="release3" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Shatta Wale</p>
+                        <p class="text-gray-900 font-medium">Dem Confuse</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://ia801005.us.archive.org/21/items/boss_mixtape_shatta_wale_music_dancehall_2018_2109_afrobeats_9xjSO6mzs6A/shatta_wale_dem_confuse_official_video_k2coF7KxgcM.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 4 -->
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96  hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/OIP.iQJnvWX71zs8EVS4ZzOSkAHaEG?rs=1&pid=ImgDetMain" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Pop Smoke</p>
+                        <p class="text-gray-900 font-medium">Merci Beaucoup</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://ia600606.us.archive.org/24/items/pop-smoke/-%20Merci%20Beaucoup.mp3"></audio>
+            </div>
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96  hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/R.3a349848dc68ae3482392aaf7e664a07?rik=8Y%2bhgSiYaq5Ywg&pid=ImgRaw&r=0" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Roddy Ricch</p>
+                        <p class="text-gray-900 font-medium">The Box</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/01.%20Roddy%20Ricch%20-%20The%20Box.mp3"></audio>
+            </div>
+
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96  hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/R.9533fe25f9944e4a1cc37fd4596c8bae?rik=zAd3QlbxjEOdfA&pid=ImgRaw&r=0" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Future</p>
+                        <p class="text-gray-900 font-medium">Life Is Good</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/02.%20Future%20-%20Life%20Is%20Good.mp3"></audio>
+            </div>
+
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/OIP.eXhwoJd8pSYy00ZEIl8mBgHaEK?rs=1&pid=ImgDetMain" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Post Malone</p>
+                        <p class="text-gray-900 font-medium">Circles</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/03.%20Post%20Malone%20-%20Circles.mp3"></audio>
+            </div>
+
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/R.2b680e91c7e88935a9b5e989dd57a2fc?rik=CS24wkuKqcBgGA&pid=ImgRaw&r=0" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Maroon 5</p>
+                        <p class="text-gray-900 font-medium">Memories</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/04.%20Maroon%205%20-%20Memories.mp3"></audio>
+            </div>
+
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96  hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/R.8f8593ae5fb71f32d239287691e1ef99?rik=PtWFlhycqpKI6A&pid=ImgRaw&r=0" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Lewis Capaldi</p>
+                        <p class="text-gray-900 font-medium">Someone You Loved</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/05.%20Lewis%20Capaldi%20-%20Someone%20You%20Loved.mp3"></audio>
+            </div>
+
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/OIP.JabQxuDI_-Sj_bq_Lls17AHaFj?rs=1&pid=ImgDetMain" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Tones and I</p>
+                        <p class="text-gray-900 font-medium">Dance Monkey</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/05.%20Tones%20and%20I%20-%20Dance%20Monkey.mp3"></audio>
+            </div>
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/R.23fabc81287c6cd0d60c1c5b51765ccc?rik=NL4qhapuxyTRoA&pid=ImgRaw&r=0" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">NLE Choppa</p>
+                        <p class="text-gray-900 font-medium">Camelot</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/99.%20NLE%20Choppa%20-%20Camelot.mp3"></audio>
+            </div>
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/R.76804938a2583e2a19e2666ac14361ff?rik=FSbfjAvBrCWDfQ&pid=ImgRaw&r=0" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Money Bagg Yo</p>
+                        <p class="text-gray-900 font-medium">U Played</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/98.%20Moneybagg%20Yo%20-%20U%20Played%20%28feat.%20Lil%20Baby%29.mp3"></audio>
+            </div>
+
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/R.2ec719c55d093125ebe40fcfb0bfeb68?rik=wYF4Yiz9tVVPbQ&pid=ImgRaw&r=0" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Selena Gomez</p>
+                        <p class="text-gray-900 font-medium">Rare</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/97.%20Selena%20Gomez%20-%20Rare.mp3"></audio>
+            </div>
+
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/OIP.ggLXsLFOm7dSCrANErdouwHaHa?rs=1&pid=ImgDetMain" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">DaniLeigh</p>
+                        <p class="text-gray-900 font-medium">Easy</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/96.%20DaniLeigh%20-%20Easy.mp3"></audio>
+            </div>
+
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/R.5eaf62f9d90ef4b10b95f60a8d0f0209?rik=cb1Azqw%2b7KA1gQ&pid=ImgRaw&r=0" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Meghan Trainor</p>
+                        <p class="text-gray-900 font-medium">Nice to meet Ya</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/89.%20Meghan%20Trainor%20-%20Nice%20To%20Meet%20Ya%20%28Feat.%20Nicki%20Minaj%29.mp3"></audio>
+            </div>
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/R.1bc79ac0b85a2aa037e3cb824e11f700?rik=ssVDKb2PwcQ2UA&pid=ImgRaw&r=0" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Lil Wayne</p>
+                        <p class="text-gray-900 font-medium">Mama Mia</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/87.%20Lil%20Wayne%20-%20Mama%20Mia.mp3"></audio>
+            </div>
+
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/OIP.Uwp_npOxldt1HoWOp3Pe8AHaHa?rs=1&pid=ImgDetMain" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Garth Brooks</p>
+                        <p class="text-gray-900 font-medium">Dive Bar</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/95.%20Garth%20Brooks%20-%20Dive%20Bar%20%28feat.%20Blake%20Shelton%29.mp3"></audio>
+            </div>
+
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/OIP.Qbwqa--QydBkLUPJssA9_wHaEK?rs=1&pid=ImgDetMain" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Eminem</p>
+                        <p class="text-gray-900 font-medium">Godzilla</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/20.%20Eminem%20-%20Godzilla%20%28feat.%20Juice%20WRLD%29.mp3"></audio>
+            </div>
+
+
+            <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                <div class="flex items-center">
+                    <img src="https://th.bing.com/th/id/R.b1f5a9dcc77acdb193dc0576e2aaff78?rik=6O3zUvVPZKV8UQ&pid=ImgRaw&r=0" alt="release4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                    <div class="text-left">
+                        <p class="font-semibold text-white text-lg">Roddy Ricch</p>
+                        <p class="text-gray-900 font-medium">High Fashion</p>
+                    </div>
+                </div>
+                <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                    <i class="fa fa-play"></i>
+                </button>
+                <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/21.%20Roddy%20Ricch%20-%20High%20Fashion%20%28feat.%20Mustard%29.mp3"></audio>
+            </div>
+        </div>
+        
+        
+        
+
+        <!-- Music Box 2 -->
+        <div>
+            <div id="music-box2" class="ml-6 space-y-4 flex flex-col items-center">
+                <!-- Music Box 1 -->
+               <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.9ee84ffb8cc2ea5f3f8909913a38af80?rik=cr2qA5p2NjwG2A&pid=ImgRaw&r=0" alt="image1" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Travis Scott</p>
+                            <p class="text-gray-900 font-medium">Highest in the Room</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn" data-audio="audio1">
+                         <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/26.%20Travis%20Scott%20-%20HIGHEST%20IN%20THE%20ROOM.mp3"></audio>
+                </div>
+        
+                <!-- Music Box 2 -->
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.kjvXonIb1Dftap8B910ilAAAAA?rs=1&pid=ImgDetMain" alt="image2" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Jhen Aiko</p>
+                            <p class="text-gray-900 font-medium">P*$$Y Fairy (OTW)</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/66.%20Jhen%C3%A9%20Aiko%20-%20P_%24%24Y%20Fairy%20%28OTW%29.mp3"></audio>
+                </div>
+        
+                <!-- Music Box 3 -->
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.NkT2zNS1NVBBfJZtD3LkkAHaEK?rs=1&pid=ImgDetMain" alt="image3" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Meek Mill</p>
+                            <p class="text-gray-900 font-medium">Letter To Nipsey </p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/73.%20Meek%20Mill%20-%20Letter%20To%20Nipsey%20%28feat.%20Roddy%20Ricch%29.mp3"></audio>
+                </div>
+        
+                <!-- Music Box 4 -->
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.ae5144540a6f22282cce9fb3680d62d3?rik=REiYw4PBrTGrsQ&pid=ImgRaw&r=0" alt="image4" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">A Boogie Wit da Hoodie</p>
+                            <p class="text-gray-900 font-medium">King Of My City</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/69.%20A%20Boogie%20Wit%20da%20Hoodie%20-%20King%20Of%20My%20City.mp3"></audio>
+                </div>
+        
+                <!-- Music Box 5 -->
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.XppokhwgCASAv0_60TsOVwHaEK?rs=1&pid=ImgDetMain" alt="image5" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Taylor Swift</p>
+                            <p class="text-gray-900 font-medium">Miss Americana</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/50.%20Taylor%20Swift%20-%20Only%20The%20Young%20%28Featured%20in%20Miss%20Americana%29.mp3"></audio>
+                </div>
+        
+                <!-- Music Box 6 -->
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.8e8e1e0c074eb7095beb91781caaebb2?rik=ol8rNXHiYTTgRQ&pid=ImgRaw&r=0" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">YNW Melly</p>
+                            <p class="text-gray-900 font-medium">Suicidal</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/39.%20YNW%20Melly%20-%20Suicidal.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.bf416f1fd2d33925f828156826c65d99?rik=T8DVMrbNziMr4A&pid=ImgRaw&r=0" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">RITMO</p>
+                            <p class="text-gray-900 font-medium">Bad Boys For Life </p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/44.%20The%20Black%20Eyed%20Peas%20-%20RITMO%20%28Bad%20Boys%20For%20Life%29.mp3"></audio>
+                </div>
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.79c91a1d9b1286b82a703ca6ebfe56c5?rik=ytskVSi%2bYokLgQ&pid=ImgRaw&r=0" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Juice Wrld</p>
+                            <p class="text-gray-900 font-medium">Bandit </p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/45.%20Juice%20Wrld%20-%20Bandit.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.ObCgUAKefv-OZAI61knaNQHaHa?rs=1&pid=ImgDetMain" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Billie Eilish</p>
+                            <p class="text-gray-900 font-medium">Bad Guy</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/25.%20Billie%20Eilish%20-%20bad%20guy.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.daba5ea8ea83a2230edeb96b0cb409d3?rik=8KstETPnTWjh%2fA&pid=ImgRaw&r=0" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Young Thug</p>
+                            <p class="text-gray-900 font-medium">Hot (feat. Gunna)</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://dn720307.ca.archive.org/0/items/100Hits2021/47.%20Young%20Thug%20-%20Hot%20%28feat.%20Gunna%29.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.KE_wGZ3jBd3MChZov2If6gHaEK?rs=1&pid=ImgDetMain" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">James Arthur</p>
+                            <p class="text-gray-900 font-medium">Say You Won't Let Go</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801406.us.archive.org/28/items/top-popular-songs/James%20Arthur%20-%20Say%20You%20Won%27t%20Let%20Go.mp3"></audio>
+                </div>
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.a88973312a5ad36eb02c380b236a0fa4?rik=kuRkHao4nN270w&pid=ImgRaw&r=0" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Rita Ora</p>
+                            <p class="text-gray-900 font-medium">Let You Love Me</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia601406.us.archive.org/28/items/top-popular-songs/Rita%20Ora%20-%20Let%20You%20Love%20Me.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.74f0eecbf60b4d9c7fa79efa964cd540?rik=GedZueo2f%2bJRZw&pid=ImgRaw&r=0" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Ed Sheeran</p>
+                            <p class="text-gray-900 font-medium">Shape of You</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801406.us.archive.org/28/items/top-popular-songs/Ed%20Sheeran%20-%20Shape%20of%20You.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.8746c220cf89f0cb825101397272abc5?rik=i9Jlq1NvjITTTg&pid=ImgRaw&r=0" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Ellie Goulding</p>
+                            <p class="text-gray-900 font-medium">Love Me Like You Do</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801406.us.archive.org/28/items/top-popular-songs/Ellie%20Goulding%20-%20Love%20Me%20Like%20You%20Do.mp3"></audio>
+                </div>
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.oA7QJqDx7xUcRuHRXD7vwAHaHa?rs=1&pid=ImgDetMain" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Bebe Rexha</p>
+                            <p class="text-gray-900 font-medium">I'm A Mess</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801406.us.archive.org/28/items/top-popular-songs/Bebe%20Rexha%20-%20I%27m%20A%20Mess.mp3"></audio>
+                </div>
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.Jkm3KELGKF4KGWTEksUWqgHaEK?rs=1&pid=ImgDetMain" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Ed Sheeran</p>
+                            <p class="text-gray-900 font-medium">Perfect</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801406.us.archive.org/28/items/top-popular-songs/Ed%20Sheeran%20-%20Perfect.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.99wrJttCpyNm4ZoVCpBdKQHaHa?rs=1&pid=ImgDetMain" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Halsey</p>
+                            <p class="text-gray-900 font-medium">Without Me</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801406.us.archive.org/28/items/top-popular-songs/Halsey%20-%20Without%20Me.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.wUgGNjylsiqT3F8KrYZVdAHaEK?rs=1&pid=ImgDetMain" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Anne-Marie</p>
+                            <p class="text-gray-900 font-medium">FRIENDS</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia601406.us.archive.org/28/items/top-popular-songs/Marshmello%20%20Anne-Marie%20-%20FRIENDS.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://i.ytimg.com/vi/OHSFxNvVnlc/maxresdefault.jpg" alt="image6" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Sam Smith</p>
+                            <p class="text-gray-900 font-medium">Too Good At Goodbyes</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801406.us.archive.org/28/items/top-popular-songs/Sam%20Smith%20-%20Too%20Good%20At%20Goodbyes.mp3"></audio>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- Music Box 3 -->
+        <div>
+            <div id="music-box3" class="ml-6 space-y-4">
+                <!-- Music Boxes 1 to 12 (Original) -->
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.7e8b3c4504a60e2f9a33964cc6127ace?rik=nbGhPrIrD3Q%2fWg&pid=ImgRaw&r=0" alt="image1" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Alan Walker</p>
+                            <p class="text-gray-900 font-medium">Tired (Kygo Remix)</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia803108.us.archive.org/35/items/cloud0218popsongs2019/Alan%20Walker%20ft.%20Gavin%20James%20-%20Tired%20%28Kygo%20Remix%29.mp3"></audio>
+                </div>
+               
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.AR1oadZ_NPJQhcDVGHXYEAHaHa?rs=1&pid=ImgDetMain" alt="image13" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">2Chainz</p>
+                            <p class="text-gray-900 font-medium">No Lie </p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801606.us.archive.org/12/items/Hip-hopRap/2ChainzFt.Drake-NoLieLyrics.mp3"></audio>
+                </div>
+                <!-- Music Box 14 -->
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.3a14b4e5829220c5ce90e8babadc3ed5?rik=W27PYjPHtbpHnw&pid=ImgRaw&r=0" alt="image14" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">J-Cole</p>
+                            <p class="text-gray-900 font-medium">In The Morning</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia601606.us.archive.org/12/items/Hip-hopRap/J-coleFtDrake-InTheMorning.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.d447c516f39d3e992b0a13975ccafe3c?rik=gCRUAsqCZ5RXXw&pid=ImgRaw&r=0" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Juicy J</p>
+                            <p class="text-gray-900 font-medium"> Band's A Make Her Dance Remix</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia601606.us.archive.org/12/items/Hip-hopRap/JuicyJFt.LilWayne2Chainz-BandsAMakeHerDanceremix.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/R.bfb0677517645b717da7ff1d3cd45d5a?rik=T0VFzyV6hS0j4A&riu=http%3a%2f%2fi1.ytimg.com%2fvi%2fyntyqqSBvEA%2fmaxresdefault.jpg&ehk=6p0STw0iU83GT6wHmgNK2vkJCCWMbn8cpCtB3rYQfmo%3d&risl=&pid=ImgRaw&r=0" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Kendrick Lamar</p>  
+                            <p class="text-gray-900 font-medium">A.D.H.D </p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801606.us.archive.org/12/items/Hip-hopRap/KendrickLamar-A.d.h.dWithLyrics.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://i.ytimg.com/vi/4q5brzDjruY/hqdefault.jpg" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Joeboy</p>
+                            <p class="text-gray-900 font-medium">Sip (Alcohol)</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801603.us.archive.org/25/items/afrobeats_202304/Best%20of%202021%EA%9E%89%20Afrobeats%20%282021%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/12.%20Joeboy%20-%20Sip%20%28Alcohol%29.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.8jD3Em0uMGHTxWanO4RakgAAAA?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg ">Ckay Feat. Dj Yo! X Ax'el</p>
+                            <p class="text-gray-900 font-medium">Love Nwantiti (Remix)</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801603.us.archive.org/25/items/afrobeats_202304/VA%20-%20Mastermix%20Essential%20Hits%20-%20Afrobeats%20%282022%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/05.%20Ckay%20Feat.%20Dj%20Yo%21%20X%20Ax%27el%20-%20Love%20Nwantiti%20%28Remix%29.mp3"></audio>
+                </div>
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.VQEkVpjxMQsGClO6664c5QHaEK?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Tems</p>
+                            <p class="text-gray-900 font-medium">Crazy Tings</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801603.us.archive.org/25/items/afrobeats_202304/Best%20of%202021%EA%9E%89%20Afrobeats%20%282021%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/13.%20Tems%20-%20Crazy%20Tings.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.6DVnGeKkLS6phHIAGDVlgQHaEK?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Joeboy</p>
+                            <p class="text-gray-900 font-medium">Focus</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801603.us.archive.org/25/items/afrobeats_202304/Best%20of%202021%EA%9E%89%20Afrobeats%20%282021%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/31.%20Joeboy%20-%20Focus.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.ZVLryXkgZcbmuzPKdh2AewHaFj?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Wizkid</p>
+                            <p class="text-gray-900 font-medium">Mood (feat. Buju)</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801603.us.archive.org/25/items/afrobeats_202304/Best%20of%202021%EA%9E%89%20Afrobeats%20%282021%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/07.%20Wizkid%20-%20Mood%20%28feat.%20Buju%29.mp3"></audio>
+                </div>
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.WfvQeu9zW2IhndfGpvpjqAHaEK?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Ladipoe</p>
+                            <p class="text-gray-900 font-medium">Feeling</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia601603.us.archive.org/25/items/afrobeats_202304/Best%20of%202021%EA%9E%89%20Afrobeats%20%282021%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/18.%20LADIPOE%20-%20Feeling.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.LtZfV1vKHOsWu5F_SJQogAHaEK?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Wande Coal</p>
+                            <p class="text-gray-900 font-medium">Come My Way</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia601603.us.archive.org/25/items/afrobeats_202304/Best%20of%202021%EA%9E%89%20Afrobeats%20%282021%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/24.%20Wande%20Coal%20-%20Come%20My%20Way.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.r7BTSUkIQlv-ragjDWzASgHaEc?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Peruzzi</p>
+                            <p class="text-gray-900 font-medium">Somebody Baby</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801603.us.archive.org/25/items/afrobeats_202304/Best%20of%202021%EA%9E%89%20Afrobeats%20%282021%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/26.%20Peruzzi%20-%20Somebody%20Baby.mp3"></audio>
+                </div>
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.44xTVWbspfCxk-t59G6opgHaHa?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">D'banj</p>
+                            <p class="text-gray-900 font-medium">Oliver Twist</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia601603.us.archive.org/25/items/afrobeats_202304/VA%20-%20Mastermix%20Essential%20Hits%20-%20Afrobeats%20%282022%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/10.%20D%27banj%20-%20Oliver%20Twist.mp3"></audio>
+                </div>
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.RC9xAalfKJW0OvHzq47UXgHaFj?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Kat Deluna</p>
+                            <p class="text-gray-900 font-medium">Whine Up (English Version)</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801603.us.archive.org/25/items/afrobeats_202304/VA%20-%20Mastermix%20Essential%20Hits%20-%20Afrobeats%20%282022%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/35.%20Kat%20Deluna%20Feat.%20Elephant%20Man%20-%20Whine%20Up%20%28English%20Version%29.mp3"></audio>
+                </div>
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://i.ytimg.com/vi/ScvJNZ5Pqf8/maxresdefault.jpg" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Black Uhuru Sinsemilla</p>
+                            <p class="text-gray-900 font-medium">World Is Africa</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801806.us.archive.org/2/items/reggae20210128/Black%20Uhuru/1980%20-%20Sinsemilla/02%20-%20World%20is%20Africa.mp3"></audio>
+                </div>
+
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.Yh-yGcBDNUy71dBFBvEwhQHaEK?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-white text-lg">Teni</p>
+                            <p class="text-gray-900 font-mediums">For You</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801603.us.archive.org/25/items/afrobeats_202304/Best%20of%202021%EA%9E%89%20Afrobeats%20%282021%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/30.%20Teni%20-%20FOR%20YOU.mp3"></audio>
+                </div>
+
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.iZIGWTQjqfgXBOgUbFXJ2gHaEK?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-gray-900">Wizkid Feat. Burna Boy</p>
+                            <p class="text-gray-600">Ginger</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801603.us.archive.org/25/items/afrobeats_202304/VA%20-%20Mastermix%20Essential%20Hits%20-%20Afrobeats%20%282022%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/30.%20Wizkid%20Feat.%20Burna%20Boy%20-%20Ginger.mp3"></audio>
+                </div>
+
+
+                <div class="flex items-center justify-between p-1 border-2 border-gray-300 rounded-lg shadow-md w-full sm:w-96 hover:backdrop-blur-sm hover:bg-white/20 transition-all">
+                    <div class="flex items-center">
+                        <img src="https://th.bing.com/th/id/OIP.iAWKrsc3ItkZMjMFmmR7YQHaHa?rs=1&pid=ImgDetMain" alt="image27" class="w-24 h-16 object-cover rounded-lg mr-4">
+                        <div class="text-left">
+                            <p class="font-semibold text-gray-900">Wayne Wonder X Ll Cool J</p>
+                            <p class="text-gray-600">No Letting Go</p>
+                        </div>
+                    </div>
+                    <button class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 focus:outline-none play-btn">
+                        <i class="fa fa-play"></i>
+                    </button>
+                    <audio class="audio-element" src="https://ia801603.us.archive.org/25/items/afrobeats_202304/VA%20-%20Mastermix%20Essential%20Hits%20-%20Afrobeats%20%282022%29%20Mp3%20320kbps%20%5BPMEDIA%5D%20%E2%AD%90%EF%B8%8F/50.%20Wayne%20Wonder%20X%20Ll%20Cool%20J%20Feat.%20Dutchess%20-%20No%20Letting%20Go%20%28Remix%29.mp3"></audio>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+
+
+
+    <div>
+      
+    <section class="p-6 mt-28 relative">
+        <h2 class="text-3xl font-extrabold text-center mb-8 text-white">Featured  and Award Winning Artists </h2>
+        
+        <div class="relative w-full max-w-6xl mx-auto overflow-hidden">
+            <div id="carousel-track" class="flex transition-transform duration-500 ease-in-out">
+                <!-- Artist cards will be inserted here by JavaScript -->
+            </div>
+
+            <button 
+                onclick="moveCarousel(-1)"
+                class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-black/90 text-white p-3 rounded-full z-10 transition-colors duration-200"
+            >
+            <i class="fas fa-chevron-left w-6 h-6"></i>
+            </button>
+            
+            <button 
+                onclick="moveCarousel(1)"
+                class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/70 hover:bg-black/90 text-white p-3 rounded-full z-10 transition-colors duration-200"
+            >
+            <i class="fas fa-chevron-right  w-6 h-6"></i>
+            </button>
+        </div>
+    </section>
+
+
+    </div>
+
+
+    <div>
+    <!-- Transparent CTA Section -->
+    <section class=" rounded-2xl py-16 md:py-24 mx-4 md:mx-auto my-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                    Ready to Get Started?
+                </h2>
+                <p class="text-lg md:text-xl text-gray-100 mb-8">
+                    Join our community and experience the difference
+                </p>
+                
+                <!-- CTA Form -->
+                <div class="flex flex-col md:flex-row gap-4 justify-center max-w-md md:max-w-xl mx-auto">
+                    <input 
+                        type="email" 
+                        id="cta-email"
+                        placeholder="Enter your email"
+                        class="w-full md:w-auto flex-grow px-6 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent bg-transparent text-white placeholder-gray-400 transition-all"
+                    >
+                    <button 
+                        id="cta-button"
+                        class="w-full md:w-auto px-8 py-3 bg-white text-gray-900 font-semibold rounded-lg hover:bg-opacity-90 transform hover:scale-105 transition-all duration-200 shadow-lg"
+                    >
+                        Start Free Trial
+                    </button>
+                </div>
+                
+                <!-- Success Message -->
+                <div id="success-message" class="hidden mt-6 p-4 bg-green-100 text-green-700 rounded-lg">
+                    🎉 Thanks for signing up! Check your email to confirm.
+                </div>
+
+                <p class="text-sm text-gray-200 mt-6">
+                    100% free to join • No credit card required
+                </p>
+            </div>
+        </div>
+    </section>
+    </div>
+   
+
+    <div id="welcome-message" class="backdrop-blur-sm">
+        <footer class="footer">
+            <aside class="footer-aside">
+             
+            <img src="sm_5ad31d9cade5b-removebg-preview.png" alt="logo" class="w-48 h-48 mb-0">
+              <p class="mt-0">
+                Obolo Music Studios.
+                <br />
+                exploring the depths of music
+              </p>
+            </aside>
+            <nav class="footer-nav">
+              <h6 class="text-lg font-bold mb-4">Listen & Discover</h6>
+<div class="flex flex-col space-y-3">
+    <a href="#" class="hover:text-purple-400 transition-colors">Premium Plans</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Discover Weekly</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Create Playlist</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Live Events</a>
+</div>
+            </nav>
+            <nav class="footer-nav">
+             <h6 class="text-lg font-bold mb-4">Company</h6>
+<div class="flex flex-col space-y-3">
+    <a href="#" class="hover:text-purple-400 transition-colors">Our Story</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Record Label</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Join Our Team</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">News & Updates</a>
+</div>
+            </nav>
+            <nav class="footer-nav">
+              <h6>Legal</h6>
+              <a href="#">Terms of use</a>
+              <a href="#">Privacy policy</a>
+              <a href="#">Cookie policy</a>
+            </nav>
+          </footer>
+          
+          
+          
+     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctaForm = document.querySelector('#cta-button');
+            const emailInput = document.querySelector('#cta-email');
+            const successMessage = document.querySelector('#success-message');
+
+            // Animation
+            const animatedElement = document.querySelector('.fade-in-up');
+            animatedElement.style.opacity = 0;
+            setTimeout(() => animatedElement.classList.add('fade-in-up'), 100);
+
+            // Form handler
+            ctaForm.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                if (!validateEmail(emailInput.value)) {
+                    emailInput.classList.add('ring-2', 'ring-red-400');
+                    return;
+                }
+
+                emailInput.classList.remove('ring-2', 'ring-red-400');
+                successMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    emailInput.value = '';
+                    successMessage.classList.add('hidden');
+                }, 4000);
+            });
+
+            // Email validation
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(String(email).toLowerCase());
+            }
+
+            emailInput.addEventListener('input', () => {
+                if (validateEmail(emailInput.value)) {
+                    emailInput.classList.remove('ring-2', 'ring-red-400');
+                }
+            });
+        });
+
+            // Data
+            const artists = [
+                {
+                    name: "Beyoncé",
+                    description: "Known for her soulful melodies and captivating performances.",
+                    backgroundImage: "https://www.billboard.com/wp-content/uploads/2023/02/05-beyonce-grammys-2023-billboard-1548.jpg?w=942&h=623&crop=1&resize=942%2C623",
+                    stats: {
+                        grammys: 32,
+                        billboardHits: "10 times with 28 hit songs",
+                        topSong: "Halo",
+                        achievement: "Apple Music Top Artist"
+                    }
+                },
+                {
+                    name: "Taylor Swift",
+                    description: "A rising star in the world of pop music with chart-topping hits.",
+                    backgroundImage: "https://c4.wallpaperflare.com/wallpaper/843/511/813/singers-taylor-swift-wallpaper-preview.jpg",
+                    stats: {
+                        grammys: 3,
+                        billboardHits: "3 times",
+                        topSong: "Hit Song 2",
+                        achievement: "Apple Music Top Artist 2021"
+                    }
+                },
+                {
+                    name: "Drake",
+                    description: "Bringing a fresh sound to the hip-hop scene with innovative beats.",
+                    backgroundImage: "https://phantom-marca.unidadeditorial.es/1ea2da8d008ac065b91649aba84d8188/resize/1200/f/jpg/assets/multimedia/imagenes/2021/12/07/16388947264664.jpg",
+                    stats: {
+                        grammys: 2,
+                        billboardHits: "4 times",
+                        topSong: "Hit Song 3",
+                        achievement: "Apple Music Top Artist 2020"
+                    }
+                },
+                {
+                    name: "Stevie Wonder",
+                    description: "Stevie Wonder is known for blending a number of musical genres including pop, rhythm, blues, soul, funk and rock. ",
+                    backgroundImage: "https://th.bing.com/th?id=OIF.KH08Zb4nwygOU%2b5OFGIT6Q&rs=1&pid=ImgDetMain",
+                    stats: {
+                        grammys: 25,
+                        billboardHits: "10 times with 20 R&B number one hits, and has sold over 100 million records",
+                        topSong: "Hit Song 10",
+                        achievement: "Apple Music Top Artist 2016"
+                    }
+                },
+                {
+                    name: "Tupac Shakur",
+                    description: "His music, often characterized by its raw emotion, social commentary, and poetic lyrics, resonated with millions of fans worldwide. And widely known for his impact in the hip-hop industry",
+                    backgroundImage: "https://th.bing.com/th/id/R.86dd9196b69ba769f2c9755a34234e95?rik=1v8E7SOJKcjvFg&riu=http%3a%2f%2fwww.faceofmalawi.com%2fwp-content%2fuploads%2f2019%2f10%2fTupac-Shakur-bw-portrait-klsa-kl-a-billboard-1548.jpg&ehk=NzoQ0CAP0LEgG3exsvNGxWkBBshnPV8hfyK20lUuyX0%3d&risl=&pid=ImgRaw&r=0",
+                    stats: {
+                        grammys:"0 but has 6 grammy nominations",
+                        billboardHits: "5 times",
+                        topSong: "Hit Song 5",
+                        achievement: "Apple Music Top Artist 2007"
+                    }
+                }
+            ];
+    
+            // State
+            let currentIndex = 0;
+            const carouselTrack = document.getElementById('carousel-track');
+    
+            // Create artist card HTML
+            function createArtistCard(artist) {
+                return `
+                    <div class="min-w-full px-4">
+                        <div 
+                            class="relative h-96 rounded-xl overflow-hidden group bg-cover bg-center"
+                            style="background-image: url('${artist.backgroundImage}')"
+                        >
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/80 transition-all duration-300">
+                                <div class="absolute inset-0 p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div class="h-full flex flex-col justify-between">
+                                        <div>
+                                            <h3 class="text-4xl font-bold text-white mb-2">${artist.name}</h3>
+                                            <p class="text-gray-300 mb-4">${artist.description}</p>
+                                        </div>
+                                        
+                                        <div class="space-y-3">
+                                            <div class="flex items-center gap-2 text-white">
+                                                <i data-lucide="award" class="w-5 h-5"></i>
+                                                <p>Grammy Awards: ${artist.stats.grammys}</p>
+                                            </div>
+                                            <div class="flex items-center gap-2 text-white">
+                                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                                <p>Billboard Top 20: ${artist.stats.billboardHits}</p>
+                                            </div>
+                                            <div class="flex items-center gap-2 text-white">
+                                                <i data-lucide="music" class="w-5 h-5"></i>
+                                                <p>Most Played Song: "${artist.stats.topSong}"</p>
+                                            </div>
+                                            <div class="flex items-center gap-2 text-white">
+                                                <i data-lucide="apple" class="w-5 h-5"></i>
+                                                <p>${artist.stats.achievement}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+    
+                           
+                        </div>
+                    </div>
+                `;
+            }
+    
+            // Initialize carousel
+            function initializeCarousel() {
+                // Create all artist cards
+                const cardsHTML = artists.map(artist => createArtistCard(artist)).join('');
+                carouselTrack.innerHTML = cardsHTML;
+                
+                // Initialize Lucide icons
+                lucide.createIcons();
+                
+                // Update initial position
+                updateCarouselPosition();
+            }
+    
+            // Move carousel
+            function moveCarousel(direction) {
+                currentIndex += direction;
+                
+                // Handle wrap-around
+                if (currentIndex < 0) {
+                    currentIndex = artists.length - 1;
+                } else if (currentIndex >= artists.length) {
+                    currentIndex = 0;
+                }
+                
+                updateCarouselPosition();
+            }
+    
+            // Update carousel position
+            function updateCarouselPosition() {
+                carouselTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+            }
+    
+            // Initialize on load
+            initializeCarousel();
+        
+
+
+
+        // Handle play and pause functionality
+        const playButtons = document.querySelectorAll('.play-btn');
+        const audioElements = document.querySelectorAll('.audio-element');
+    
+        playButtons.forEach((playBtn, index) => {
+            playBtn.addEventListener('click', () => {
+                const audio = audioElements[index];
+                if (audio.paused) {
+                    // Pause all other audio elements
+                    audioElements.forEach((el, i) => {
+                        if (i !== index) el.pause();
+                    });
+                    audio.play();
+                    playBtn.innerHTML = '<i class="fa fa-pause"></i>';
+                } else {
+                    audio.pause();
+                    playBtn.innerHTML = '<i class="fa fa-play"></i>';
+                }
+            });
+        });
+
+
+
+            function goBack() {
+              window.history.back();
+            }
+        
+            function addPlaylist() {
+              // Navigate to the playlist page and create a new playlist container
+              window.location.href = 'playlist.html';
+            }
+        
+            function performSearch() {
+              const query = document.getElementById('search-input').value;
+              if (query) {
+                const resultsContainer = document.getElementById('search-results');
+                resultsContainer.innerHTML = ''; // Clear previous results
+        
+                // Mock search results
+                const mockResults = [
+                { keyword: "spotify", url: "https://open.spotify.com/search/" },
+                { keyword: "applemusic", url: "https://music.apple.com/search" },
+                
+                // Artist Directories
+                { keyword: "beyonce", url: "https://archive.org/details/beyonce_202106" },
+                { keyword: "edsheeran", url: "https://archive.org/details/ed-sheeran-saphire-love" },
+                { keyword: "taylorswift", url: "https://archive.org/details/taylor-swift-playlist-updated-WINTERBEAR98" },
+                {keyword: "drake", url: "https://archive.org/details/drake-kanye-west-lil-wayne-eminem-forever_202007" },            
+                {keyowrd: "steviewonder", url: "https://archive.org/details/the-definitive-collection-cd-rip" },
+                { keyword: "tupac", url: "https://archive.org/details/2pac-greatest-hits_202307" },
+                { keyword: "davido", url: "https://archive.org/details/davido-all-songs_202301" },
+                { keyword: "jay-z", url: "https://archive.org/details/03jayzwhatmorecanisayproducedbythebuchanans21st" },
+                { keyword: "justin-bieber", url: "https://archive.org/details/companyjustinbieber" },
+                { keyword: "kendrick-lamar", url: "https://archive.org/details/kendrick-lamar-singles" },
+                {keyword: "Wizkid", url: "https://archive.org/details/wicked-full-broadway-play-10-12-03" },
+                {keyword: "Snoop Dogg", url: "https://archive.org/details/snoop-dogg-death-rows-greatest-hits" },
+                {keyword: "Lil Baby", url: "https://archive.org/details/lil-baby-mixtape-2k22" },
+                {keyword: "Juice Wrld", url: "https://archive.org/details/juice-wrld-full-unreleased-discography" },
+                {keyword: "XXXTENTACION", url: "https://archive.org/details/XXXTENTACIONalmostallsongs" },
+                {keyword: "Greatest hits", url: "https://archive.org/details/greatest-hits_202402" },
+                {keyword: "The Chainsmokers", url: "https://archive.org/details/the-chainsmokers-semua-album" },
+                
+                // Arts Institutions
+                { keyword: "moma", url: "https://www.moma.org/" },
+                { keyword: "metopera", url: "https://www.metopera.org/" },
+                { keyword: "broadway", url: "https://www.broadway.com/" }
+                ];
+        
+                // Filter mock results based on the query
+                const filteredResults = mockResults.filter(result =>
+                  result.keyword.toLowerCase().includes(query.toLowerCase())
+                );
+        
+                // Display results
+                filteredResults.forEach(result => {
+                  const resultItem = document.createElement('a');
+                  resultItem.href = result.link;
+                  resultItem.textContent = result.keyword;
+                  resultItem.className = 'block px-4 py-2 text-sm text-blue-500 hover:underline';
+                  resultsContainer.appendChild(resultItem);
+                });
+        
+                resultsContainer.classList.remove('hidden');
+              }
+            }
+
+
+
+            function addCategoryToPlaylist(category) {
+                alert(`${category} category added to playlist!`);
+              }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Jersey+10&family=Lobster&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>          
+         /* Glow input styles */
+    .glow-input {
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        background-color: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        transition: box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+      .glow-input:focus {
+        outline: none;
+        background-color: rgba(0, 0, 0, 0.8);
+      }
+      .search-icon {
+        color: rgba(255, 255, 255, 0.7);
+        transition: color 0.3s ease, transform 0.3s ease;
+        cursor: pointer;
+      }
+      .search-icon:hover {
+        color: rgba(0, 255, 255, 1);
+        
+      }
+      
+      .clear-icon {
+        color: rgba(255, 255, 255, 0.7);
+        transition: color 0.3s ease;
+        cursor: pointer;
+      }
+      .clear-icon:hover {
+        color: rgba(255, 0, 0, 1);
+      }
+      .result-item {
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 8px;
+        margin: 4px 0;
+        border-radius: 0px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+      .result-item:hover {
+        background-color: rgba(0, 255, 255, 0.2);
+      }
+      a {
+        text-decoration: none;
+        color: cyan;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+        /* Fixed background image */
+        .bg-fixed {
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+        }
+
+        /* Overlay with dark transparency */
+        .overlay {
+            position: fixed; /* Fixed overlay */
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7); /* Dark overlay */
+            z-index: 1; /* Keep it below the header and content */
+        }
+
+        /* Glowing hover effect for links */
+        .glow-on-hover {
+            position: relative;
+            display: inline-block;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            text-transform: uppercase;
+            padding: 8px 20px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .glow-on-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: linear-gradient(45deg, #ff6ec7, #ff9a8b);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .glow-on-hover:hover::before {
+            opacity: 1;
+        }
+
+        .glow-on-hover:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #ff6ec7, 0 0 20px #ff6ec7, 0 0 30px #ff6ec7;
+        }
+
+        /* Styling for the guitar image section */
+        #guitar-image-container, #welcome-message {
+            position: relative;
+            z-index: 2; /* Ensure it's above the overlay */
+           
+        }
+
+        /* Profile icon container */
+        .profile-icon {
+            z-index: 10; /* Ensure it's above everything else */
+        }
+          /* Keyframe for rotating effect */
+          @keyframes rotateEffect {
+            0% {
+                transform: rotateY(0deg) scale(1);
+            }
+            50% {
+                transform: rotateY(180deg) scale(1.1);
+            }
+            100% {
+                transform: rotateY(360deg) scale(1);
+            }
+        }
+
+        /* Apply the rotating effect with some 3D transformation */
+        .rotating {
+            animation: rotateEffect 6s ease-in-out infinite;
+        }
+
+        /* Keyframe for floating effect */
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        /* Apply the floating effect */
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+         /* Custom Styles */
+         .grid-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .grid-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .grid-item img {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .grid-item:hover img {
+            opacity: 0.6;
+            transform: scale(1.1);
+        }
+
+        .grid-item .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            opacity: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 1rem;
+            line-height: 1.5;
+            transform: translateY(50%);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .grid-item:hover .overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .grid-container {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        [data-carousel-item] {
+            display: none;
+        }
+
+        [data-carousel-item].active {
+            display: block;
+        }
+        #music-box-1, #music-box-2, #music-box-3, #music-box-4, #music-box-5, #music-box-6, #music-box-7, #music-box-8 {
+            width: 300px;
+            height: 250px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #music-title{
+            font-size: 20px;
+            line-height: 1.2;
+            font-family: 'Alfa Slab One', cursive;
+            font-weight: 100;
+
+        }
+        #welcome-message2{
+            color: white;
+
+        }
+        #pause-btn {
+            display: none;
+        }
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Centers elements horizontally */
+            align-items: center; /* Centers elements vertically */
+            text-align: center; /* Centers text within items */
+            gap: 2rem; /* Adds spacing between the items */
+            padding: 2.5rem;
+            background-color: transparent;
+            color: white;
+            font-family: Arial, sans-serif;
+            border: 1px solid white;
+          }
+          
+          .footer-aside {
+            flex: 1;
+            max-width: 250px;
+            margin-bottom: 1rem;
+          }
+          
+          .footer-aside svg {
+            margin-bottom: 1rem;
+            fill: white;
+          }
+          
+          .footer-aside p {
+            font-size: 16.1px; /* 15% increase from the original 14px */
+            line-height: 1.5;
+          }
+          
+          .footer-nav {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 1rem;
+          }
+          
+          .footer-nav h6 {
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 17.25px; /* 15% increase from the default size */
+          }
+          
+          .footer-nav a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-size: 16.1px; /* 15% increase from the original 14px */
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+            transition: text-decoration 0.3s ease;
+          }
+          
+          .footer-nav a:hover {
+            color: #ddd;
+            text-decoration: underline;
+          }
+          
+          /* Spacing adjustments for better alignment */
+          .footer-aside,
+          .footer-nav {
+            align-items: center;
+          }
+        
+        
+    </style>
+</head>
+<body class="relative h-screen bg-fixed" style="background-image: url('https://wallpaperaccess.com/full/5023376.jpg');" role="img" aria-label="Scenic background image">
+    <!-- Overlay with reduced opacity -->
+    <div class="overlay"></div>
+
+    <!-- Header with navigation links -->
+    <header class="relative z-10 flex items-center justify-between mx-auto text-gray-100 text-2xl px-4 pt-4 shadow-2xl ">
+        <ul class="flex space-x-4 pt-2">
+            <li><a href="index.html" class="glow-on-hover">Home</a></li>
+            <li><a href="music.html" class="glow-on-hover">Music</a></li>
+            <li><a href="playlist.html" class="glow-on-hover">Playlist</a></li>
+            <li><a href="contact.html" class="glow-on-hover">Contact</a></li>
+            <li>
+              <a 
+                href="signup-page.html"
+                id="openPopupLink"
+                class="flex items-center justify-center px-6 py-3 rounded-md shadow-lg hover:shadow-xl transition duration-300 ease-in-out bg-green-500 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2"
+              >
+                <svg 
+                  xmlns="http://www.w3.org/2000/svg" 
+                  class="h-5 w-5 mr-2" 
+                  fill="none" 
+                  viewBox="0 0 24 24" 
+                  stroke="currentColor" 
+                  stroke-width="2"
+                >
+                  <path 
+                    stroke-linecap="round" 
+                    stroke-linejoin="round" 
+                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+                  />
+                </svg>
+                Sign Up
+              </a>
+            </li>
+            
+            <!-- Add this popup HTML at the bottom of your page -->
+            <div id="overlay" class="hidden fixed inset-0 blurred-bg z-40"></div>
+            
+            <div id="popup" class="hidden fixed inset-0 flex items-center justify-center z-50">
+              <div class="relative w-full max-w-md p-8 rounded-lg shadow-lg bg-white/10 backdrop-blur-lg">
+                <!-- Close Icon -->
+                <button 
+                  id="closePopup" 
+                  class="absolute top-4 right-4 text-gray-400 hover:text-red-500 focus:outline-none"
+                  aria-label="Close Sign Up Popup"
+                >
+                  <svg 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    class="h-6 w-6" 
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor" 
+                    stroke-width="2"
+                  >
+                    <path 
+                      stroke-linecap="round" 
+                      stroke-linejoin="round" 
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+                <!-- Sign Up Form -->
+                <h1 class="text-3xl font-bold mb-6 text-center text-teal-400">Sign Up</h1>
+                <form id="signupForm" class="space-y-6">
+                  <!-- Form inputs same as before -->
+                </form>
+              </div>
+            </div>
+            
+          
+        </ul>
+
+        <!-- Profile icon for image upload -->
+        <div class="w-10 h-10 flex items-center justify-center bg-gray-300 rounded-full cursor-pointer pt-2 profile-icon">
+            <input type="file" id="profile-image" class="hidden" onchange="previewImage(event)">
+            <label for="profile-image" class="flex items-center justify-center w-full h-full">
+                <i class="fas fa-user"></i>
+            </label>
+        </div>
+    </header>
+
+    <!-- Welcome Message -->
+    <div class="text-center text-white px-4 mt-16" id="welcome-message">
+        <h1 class="text-5xl sm:text-6xl font-extrabold mb-4 glowing-text text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 drop-shadow-lg" id="music1">
+            Welcome to the Music World!
+        </h1>
+        <p class="text-lg sm:text-xl font-light text-gray-300 italic">
+            Discover the rhythm of your soul!
+        </p>
+    </div>
+
+    <!-- Guitar Image Section -->
+    <div class="flex flex-col items-center justify-center mt-12">
+        <div id="guitar-image-container" class="max-w-xl mx-auto p-4 relative">
+            <img src="floxy-headphones-removebg-preview.png" alt="Guitar Image" 
+                class="w-full origin-center floating rounded-2xl shadow-lg">
+        </div>
+    </div>
+   
+    <!-- search bar -->
+<div id="welcome-message" class=" flex items-center justify-center mt-24 ">
+    <div class="max-w-lg w-full" >
+        <div class="relative">
+          <!-- Accessible Label -->
+          <label for="searchInput" class="sr-only">Search</label>
+    
+          <!-- Search Input -->
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search..." 
+            class="w-full py-3 pl-10 pr-12 rounded-2xl glow-input focus:ring focus:ring-cyan-500 text-base"
+            aria-label="Search"
+          />
+    
+          <!-- Search Icon (Font Awesome) -->
+    
+          <button  class="absolute top-2/3 right-3 -translate-y-1/2 flex items-center justify-center">
+            <i class="fas fa-search absolute bottom-1/2 right-3 -translate-y-1/4 search-icon"></i>
+          </button>
+        </div>
+        
+        <!-- Search Results -->
+        <div id="searchResults" class="mt-4 text-white hidden">
+          <!-- Results will populate here -->
+        </div>
+      </div>
+
+
+</div>
+     <div id="welcome-message" class="mt-6">
+        <div class="flex justify-between items-center mx-auto  text-white p-4 pb-0" id="welcome-message2">
+            <h1 class="text-xl font-bold tracking-wide ml-12">Most Played Music</h1>
+            <a href="#" class="text-lg text-blue-400 hover:underline mr-12">More</a>
+        </div>
+        
+       
+
+        <div class="flex flex-row flex-wrap items-center justify-center space-x-4  mx-auto mt-8">
+            <!-- Music Box 1 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-1">
+                <img
+                    src="https://th.bing.com/th/id/OIP.OuhsD0T1or0smGGACbmQMQHaE8?rs=1&pid=ImgDetMain"
+                    alt="release1"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Sarkodie:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Pain
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia903002.us.archive.org/2/items/Sarkodiebestsongs2019/pain%20killer.mp3"></audio>
+            </div>
+
+
+            <!-- Music Box 2 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-2">
+                <img
+                    src="https://th.bing.com/th/id/OIP.LfTVZc57C0sskRrNdHUiSgHaHa?rs=1&pid=ImgDetMain"
+                    alt="release2"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Stonebwoy:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Cool
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia800800.us.archive.org/16/items/st0n3bw0y/Stonebwoy%20-%20Can%27t%20Cool%20%20%20.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 3 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-3">
+                <img
+                    src="https://th.bing.com/th/id/R.5a9457c0699c270e8507eac4a20cafc8?rik=AXp5lmX2j2iiQQ&pid=ImgRaw&r=0"
+                    alt="release3"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Shatta Wale:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Dem Confuse
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia801005.us.archive.org/21/items/boss_mixtape_shatta_wale_music_dancehall_2018_2109_afrobeats_9xjSO6mzs6A/shatta_wale_dem_confuse_official_video_k2coF7KxgcM.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 4 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-4">
+                <img
+                    src="https://th.bing.com/th/id/OIP.iQJnvWX71zs8EVS4ZzOSkAHaEG?rs=1&pid=ImgDetMain"
+                    alt="release4"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Pop Smoke:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Merci Boucoup
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia600606.us.archive.org/24/items/pop-smoke/-%20Merci%20Beaucoup.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 5 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-5">
+                <img
+                    src="https://th.bing.com/th/id/R.3455ea9304559f5f19b63ebaa8a7c8fa?rik=ef60dZTYc0IQ9A&pid=ImgRaw&r=0"
+                    alt="release5"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Davido:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Fall
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia801406.us.archive.org/8/items/musicworld_davidoallsongs/Playlist%2008/Fall.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 6 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-6">
+                <img
+                    src="https://yoraps.com/wp-content/uploads/2022/06/lb.png"
+                    alt="release6"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Lil Baby:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Downfall
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://dn720306.ca.archive.org/0/items/lil-baby-mixtape-2k22/Lil%20Durk%20-%20Downfall%20ft.%20Young%20Dolph%20%26%20Lil%20Baby%20%28Official%20Audio%29.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 7 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-7">
+                <img
+                    src="https://th.bing.com/th/id/OIP.FL75H1duRdEQ1bs2lYIBMgHaEK?rs=1&pid=ImgDetMain"
+                    alt="release7"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Juice WRLD:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Hate Me
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://dn720301.ca.archive.org/0/items/juice-wrld-Playlist/Ellie%20Goulding%20%26%20Juice%20WRLD%20-%20Hate%20Me%20%281%29.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 8 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-8">
+                <img
+                    src="https://th.bing.com/th/id/OIP.y4wp-29PNDwTpIPuejyi2AHaEK?w=1280&h=720&rs=1&pid=ImgDetMain"
+                    alt="release8"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Luke Graham:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        7 years
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia600705.us.archive.org/33/items/LukasGraham7YearsOFFICIALMUSICVIDEO_201812/Lukas%20Graham%20-%207%20Years%20%5BOFFICIAL%20MUSIC%20VIDEO%5D.mp3"></audio>
+            </div>
+        </div>
+     </div>
+
+
+     <div id="welcome-message" class="mt-20">
+        <div class="flex justify-between items-center mx-auto  text-white p-4 pb-0" id="welcome-message2">
+            <h1 class="text-xl font-bold tracking-wide ml-12">Latest Music Releases</h1>
+            <a href="#" class="text-lg text-blue-400 hover:underline mr-12">More</a>
+        </div>
+        
+       
+
+        <div class="flex flex-row flex-wrap items-center justify-center space-x-4  mx-auto mt-8">
+            <!-- Music Box 1 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-1">
+                <img
+                    src="https://ia804608.us.archive.org/2/items/snoop-dogg-death-rows-greatest-hits/Death%20Row%27s%20Snoop%20Doggy%20Dogg%20Greatest%20Hits/cover.jpg?cnt=0"
+                    alt="release1"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Snoop Dogg:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Doggy Dogg World
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://dn720300.ca.archive.org/0/items/snoop-dogg-death-rows-greatest-hits/Death%20Row%27s%20Snoop%20Doggy%20Dogg%20Greatest%20Hits/11-Doggy%20Dogg%20World%20%28Ft.%20Tha%20Dogg%20Pound%20%26%20The%20Dramatics%29.mp3"></audio>
+            </div>
+
+
+            <!-- Music Box 2 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-2">
+                <img
+                    src="https://archive.org/services/img/BiliBili-BV1br4y1D7fW_p1-W2D6VB"
+                    alt="release2"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">XXXTENTACION:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Fuck Love
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia801906.us.archive.org/5/items/XXXTENTACIONalmostallsongs/XXXTENTACION%20%20Fuck%20Love%20%28feat.%20Trippie%20Redd%29%20%28NEW%20SONG%29%20%28LYRICS%29.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 3 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-3">
+                <img
+                    src="https://ia904602.us.archive.org/30/items/50-cent_202110/50%20Cent%20-%20The%20Lost%20Tape%20%282012%29/Cover.jpg?cnt=0"
+                    alt="release3"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">50 Cent:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Aint gonna lie
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia904602.us.archive.org/30/items/50-cent_202110/50%20Cent%20-%20The%20Lost%20Tape%20%282012%29/06.%20I%20Ain%27t%20Gonna%20Lie%20%28Feat.%20Robbie%20Nova%29.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 4 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-4">
+                <img
+                    src="https://ia601400.us.archive.org/14/items/stormzy-22/stormzy.jpg?cnt=0"
+                    alt="release4"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Stormzy:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Yalla Yalla
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia601400.us.archive.org/14/items/stormzy-22/yalla%20yalla.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 5 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-5">
+                <img
+                    src="https://ia904604.us.archive.org/21/items/jason-derulo/Jason%20Derulo.jpg?cnt=0"
+                    alt="release5"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Jason Derulo:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Whatcha Say
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia904604.us.archive.org/21/items/jason-derulo/01-jason_derulo-whatcha_say.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 6 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-6">
+                <img
+                    src="https://th.bing.com/th/id/OIP.K3hfoY7aYaGZWLMop0oy0AHaHa?rs=1&pid=ImgDetMain"
+                    alt="release6"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Lil Wayne:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Mirror
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia601909.us.archive.org/33/items/lilwaynefavorites/Lil%20Wayne%20-%20Mirror%20ft.%20Bruno%20Mars%20.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 7 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-7">
+                <img
+                    src="https://th.bing.com/th/id/R.80d682d2e621e866eae910ac04252cc8?rik=gJuSxtWED7hDNg&pid=ImgRaw&r=0"
+                    alt="release7"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title" id="music-title">Khalid:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Better
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia801406.us.archive.org/28/items/top-popular-songs/Khalid%20-%20Better.mp3"></audio>
+            </div>
+        
+            <!-- Music Box 8 -->
+            <div class="overflow-hidden border-2 music-box" id="music-box-8">
+                <img
+                    src="https://th.bing.com/th/id/R.6bd3e8f03515c9113bc63a2642147377?rik=VkhLVPzfdy750w&pid=ImgRaw&r=0"
+                    alt="release8"
+                    class="w-full h-44"
+                />
+                <div>
+                    <p class="text-white tracking-wider music-title">The Chainsmokers:</p>
+                    <p class="text-gray-200 text-lg tracking-wide">
+                        Dont Let Me Down
+                        <i class="fas fa-music"></i> &nbsp; :
+                        <i class="fas fa-play play-btn" style="cursor: pointer;"></i>
+                        <i class="fas fa-pause pause-btn" style="cursor: pointer; display: none;"></i>
+                    </p>
+                </div>
+                <audio class="audio-element" src="https://ia601406.us.archive.org/28/items/top-popular-songs/The%20Chainsmokers%20-%20Dont%20Let%20Me%20Down%20Lyrics%20ft.%20Daya.mp3"></audio>
+            </div>
+        </div>
+     </div>
+
+
+     <div id="welcome-message">
+        <div class="text-white py-24 sm:py-32">
+            <div class="mx-auto max-w-7xl px-6 lg:px-8">
+              <dl class="grid grid-cols-1 gap-x-8 gap-y-16 text-center lg:grid-cols-3">
+                <div class="mx-auto flex max-w-xs flex-col gap-y-4">
+                  <dt class="text-base/7">Music play every 24 hours</dt>
+                  <dd class="order-first text-3xl font-semibold tracking-tight sm:text-5xl">20,000</dd>
+                </div>
+                <div class="mx-auto flex max-w-xs flex-col gap-y-4">
+                  <dt class="text-base/7">Assets under holding</dt>
+                  <dd class="order-first text-3xl font-semibold tracking-tight  sm:text-5xl">$2.5 million</dd>
+                </div>
+                <div class="mx-auto flex max-w-xs flex-col gap-y-4">
+                  <dt class="text-base/7 ">New users annually</dt>
+                  <dd class="order-first text-3xl font-semibold tracking-tight  sm:text-5xl">46,000</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          
+     </div>
+  
+
+     <div id="welcome-message" class="flex justify-center items-center bg-white text-black">
+        <div class="flex overflow-x-auto gap-16 text-white px-4 py-6">
+            <div class="text-center">
+              <img src="https://th.bing.com/th/id/OIP.nxDcHLp1A-S4vTNpvvlZCwAAAA?rs=1&pid=ImgDetMain" 
+                   alt="Harmony Records" 
+                   class="w-24 h-24 mx-auto rounded-full border border-white">
+              <p class="mt-2 text-lg font-bold text-black">Harmony Records</p>
+            </div>
+            <div class="text-center">
+              <img src="https://th.bing.com/th/id/OIP.ulkgwI9suevtt5JgJcIuNQAAAA?rs=1&pid=ImgDetMain" 
+                   alt="EchoWave Studios" 
+                   class="w-24 h-24 mx-auto rounded-full border border-white">
+              <p class="mt-2 text-lg font-bold text-black">EchoWave Studios</p>
+            </div>
+            <div class="text-center">
+              <img src="https://mir-s3-cdn-cf.behance.net/projects/404/18ec2d156045003.Y3JvcCwxODEwLDE0MTYsOTcyLDMzMQ.png" 
+                   alt="SoundSphere" 
+                   class="w-24 h-24 mx-auto rounded-full border border-white">
+              <p class="mt-2 text-lg font-bold text-black">SoundSphere</p>
+            </div>
+            <div class="text-center">
+              <img src="https://th.bing.com/th/id/OIP.cnjBhKQ3ayhRZ3XMFPjYxAAAAA?rs=1&pid=ImgDetMain" 
+                   alt="MelodyMakers" 
+                   class="w-24 h-24 mx-auto rounded-full border border-white">
+              <p class="mt-2 text-lg font-bold text-black">MelodyMakers</p>
+            </div>
+            <div class="text-center">
+              <img src="https://th.bing.com/th/id/OIP.kXQ4IrlzYmHATilDVxt03QHaFj?rs=1&pid=ImgDetMain" 
+                   alt="BeatPulse" 
+                   class="w-24 h-24 mx-auto rounded-full border border-white">
+              <p class="mt-2 text-lg font-bold text-black">BeatPulse</p>
+            </div>
+            <div class="text-center">
+              <img src="https://th.bing.com/th/id/R.43a1cf5b8aa5481587093725e9bfc192?rik=xfAi86Z5krcmtg&riu=http%3a%2f%2fwww.logotypes101.com%2flogos%2f338%2fDF8BA737E73C9C40CBA85B98F7F6BC5C%2fRhythms_NetConnections.png&ehk=GOhE6DW0kw%2bqRMmM5MMWwrTUyVg8NM9cJk%2bXM7UVga8%3d&risl=&pid=ImgRaw&r=0" 
+                   alt="RhythmWorks" 
+                   class="w-24 h-24 mx-auto rounded-full border border-white">
+              <p class="mt-2 text-lg font-bold text-black">RhythmWorks</p>
+            </div>
+          </div>
+     </div>
+
+     <div id="welcome-message"  class="mt-32">
+        <section class="">
+            <div class="mx-auto max-w-screen-xl px-3 py-8 sm:px-4 lg:px-6 lg:py-11">
+              <h2 class="text-center text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                What Our Fans Are Saying
+              </h2>
+          
+              <div class="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-6">
+                <blockquote class="rounded-lg bg-gray-50 p-4 shadow-sm sm:p-6">
+                  <div class="flex items-center gap-3">
+                    <img
+                      alt=""
+                      src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400"
+                      class="w-12 h-12 rounded-full object-cover"
+                    />
+          
+                    <div>
+                      <div class="flex justify-center gap-0.5 text-green-500">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="w-4 h-4"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                          />
+                        </svg>
+                        <!-- Repeat the SVG 4 more times for a 5-star rating -->
+                      </div>
+          
+                      <p class="mt-0.5 text-base font-medium text-gray-900">Alex Rivera</p>
+                    </div>
+                  </div>
+          
+                  <p class="mt-3 text-sm text-gray-700">
+                    "This album is pure magic! Every track takes you on an emotional journey. I've been replaying it nonstop. Can't wait for the next tour!"
+                  </p>
+                </blockquote>
+          
+                <blockquote class="rounded-lg bg-gray-50 p-4 shadow-sm sm:p-6">
+                  <div class="flex items-center gap-3">
+                    <img
+                      alt=""
+                      src="https://th.bing.com/th/id/OIP.eU0jCFoQvywCZensRXnL8wHaEo?rs=1&pid=ImgDetMain"
+                      class="w-12 h-12 rounded-full object-cover"
+                    />
+          
+                    <div>
+                      <div class="flex justify-center gap-0.5 text-green-500">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="w-4 h-4"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                          />
+                        </svg>
+                        <!-- Repeat the SVG 4 more times for a 5-star rating -->
+                      </div>
+          
+                      <p class="mt-0.5 text-base font-medium text-gray-900">Jamie Scott</p>
+                    </div>
+                  </div>
+          
+                  <p class="mt-3 text-sm text-gray-700">
+                    "I found my new favorite band! Their live performances are just as incredible as their studio recordings. Keep making amazing music!"
+                  </p>
+                </blockquote>
+          
+                <blockquote class="rounded-lg bg-gray-50 p-4 shadow-sm sm:p-6">
+                  <div class="flex items-center gap-3">
+                    <img
+                      alt=""
+                      src="https://images.unsplash.com/photo-1517841905240-472988babdf9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400"
+                      class="w-12 h-12 rounded-full object-cover"
+                    />
+          
+                    <div>
+                      <div class="flex justify-center gap-0.5 text-green-500">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="w-4 h-4"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                          />
+                        </svg>
+                        <!-- Repeat the SVG 4 more times for a 5-star rating -->
+                      </div>
+          
+                      <p class="mt-0.5 text-base font-medium text-gray-900">Taylor Lee</p>
+                    </div>
+                  </div>
+          
+                  <p class="mt-3 text-sm text-gray-700">
+                    "The lyrics, the beats, the vibes—everything about this music is perfection. It's inspiring and uplifting. Highly recommend!"
+                  </p>
+                </blockquote>
+              </div>
+            </div>
+          </section>
+          
+     </div>
+
+     <div id="welcome-message" class="mt-32">
+        <div class="text-center">
+            <h1 class="text-4xl sm:text-5xl font-bold text-gray-100 tracking-tight leading-tight">
+                Latest News and Updates in the World of Music
+            </h1>
+        </div>
+        <div class="flex items-center justify-center w-full">
+            <div class="grid grid-cols-3 w-full max-w-7xl p-6">
+                <!-- Left Column: Two Rows -->
+                <div class="col-span-1 flex flex-col border-2">
+                    <!-- Top Container -->
+                    <div class="bg-white shadow-md overflow-hidden border-b-2">
+                        <div class="relative">
+                            <!-- Carousel Wrapper -->
+                            <div class="relative h-48 overflow-hidden group">
+                                <!-- Slides -->
+                                <div class="duration-700 ease-in-out active" data-carousel-item>
+                                    <img src="https://th.bing.com/th?id=OIF.hbfZ07hHtK%2bF3ecv0e49pg&rs=1&pid=ImgDetMain" class="absolute w-full h-full object-cover"
+                                        alt="Slide 1">
+                                    <!-- Overlay Text -->
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- Bottom Container -->
+                    <div class="bg-white shadow-md overflow-hidden">
+                        <div class="relative">
+                            <!-- Carousel Wrapper -->
+                            <div class="relative h-48 overflow-hidden group">
+                                <!-- Slides -->
+                                <div class="duration-700 ease-in-out active" data-carousel-item>
+                                    <img src="https://th.bing.com/th/id/R.a01b3069bb4da233cf52fc7295d1ac49?rik=fl5YW7WJ9rCW4Q&pid=ImgRaw&r=0" class="absolute w-full h-full object-cover"
+                                        alt="Slide 1">
+                                    <!-- Overlay Text -->
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                         </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Right Container (Spanning Two Rows) -->
+                <div class="col-span-2 bg-white shadow-md overflow-hidden border-2 border-l-0">
+                    <div class="relative">
+                        <!-- Carousel Wrapper -->
+                        <div class="relative h-96 overflow-hidden group">
+                            <!-- Slides -->
+                            <div class="duration-700 ease-in-out active" data-carousel-item>
+                                <img src="https://th.bing.com/th/id/R.fa0d17b74c27a5777dea037f25a5304c?rik=xN0OLAnxoEtm%2bg&pid=ImgRaw&r=0" class="absolute w-full h-full object-cover"
+                                    alt="Slide 1">
+                                <!-- Overlay Text -->
+                                <div class="absolute inset-0 flex items-center  justify-center bg-black bg-opacity-50 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+     </div>
+
+
+     <div id="welcome-message" class="mt-32">
+        
+
+<section class="bg-white dark:bg-gray-900">
+    <div class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16">
+        <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 md:text-5xl lg:text-6xl dark:text-white">Music-themed messaging</h1>
+        <p class="mb-8 text-lg font-normal text-gray-500 lg:text-xl sm:px-16 lg:px-48 dark:text-gray-400"> Here at Obolo Music, we revolutionize the music industry through cutting-edge technology, 
+            innovative distribution, and strategic investment in emerging artists. </p>
+        <div class="flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0">
+            <a href="get-started.html" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900 mr-8">
+                Get started
+                <svg class="w-3.5 h-3.5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                </svg>
+            </a>
+            <a href="#" class="py-3 px-5 sm:ms-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+                Explore
+            </a>  
+        </div>
+    </div>
+</section>
+
+     </div>
+
+     <div id="welcome-message" class="backdrop-blur-sm">
+        <footer class="footer">
+            <aside class="footer-aside">
+             
+            <img src="sm_5ad31d9cade5b-removebg-preview.png" alt="logo" class="w-48 h-48 mb-0 ">
+              <p class="mt-0">
+                Obolo Music Studios.
+                <br />
+                exploring the depths of music
+              </p>
+            </aside>
+            <nav class="footer-nav">
+              <h6 class="text-lg font-bold mb-4">Listen & Discover</h6>
+<div class="flex flex-col space-y-3">
+    <a href="#" class="hover:text-purple-400 transition-colors">Premium Plans</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Discover Weekly</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Create Playlist</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Live Events</a>
+</div>
+            </nav>
+            <nav class="footer-nav">
+             <h6 class="text-lg font-bold mb-4">Company</h6>
+<div class="flex flex-col space-y-3">
+    <a href="#" class="hover:text-purple-400 transition-colors">Our Story</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Record Label</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">Join Our Team</a>
+    <a href="#" class="hover:text-purple-400 transition-colors">News & Updates</a>
+</div>
+            </nav>
+            <nav class="footer-nav">
+              <h6>Legal</h6>
+              <a href="#">Terms of use</a>
+              <a href="#">Privacy policy</a>
+              <a href="#">Cookie policy</a>
+            </nav>
+          </footer>
+          
+          
+          
+     </div>
+    <script>
+        // Function to update profile image when uploaded
+        function previewImage(event) {
+            const file = event.target.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const profileIcon = document.querySelector('.fas.fa-user');
+                profileIcon.style.display = 'none';
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.classList.add('w-full', 'h-full', 'object-cover', 'rounded-full');
+                document.querySelector('.profile-icon').appendChild(img);
+            }
+            reader.readAsDataURL(file);
+        }
+   
+       
+     // Get all music boxes
+const musicBoxes = document.querySelectorAll('.music-box');
+
+// Variable to track the currently playing audio
+let currentlyPlaying = null;
+
+// Add event listeners to each music box
+musicBoxes.forEach((box) => {
+    const playBtn = box.querySelector('.play-btn');
+    const pauseBtn = box.querySelector('.pause-btn');
+    const audioElement = box.querySelector('.audio-element');
+
+    // Play button functionality
+    playBtn.addEventListener('click', () => {
+        // Pause any currently playing audio
+        if (currentlyPlaying && currentlyPlaying !== audioElement) {
+            currentlyPlaying.pause();
+            const parentBox = currentlyPlaying.closest('.music-box');
+            parentBox.querySelector('.play-btn').style.display = 'inline';
+            parentBox.querySelector('.pause-btn').style.display = 'none';
+        }
+
+        // Play current audio and toggle buttons
+        audioElement.play();
+        currentlyPlaying = audioElement; // Update currently playing audio
+        playBtn.style.display = 'none';
+        pauseBtn.style.display = 'inline';
+    });
+
+    // Pause button functionality
+    pauseBtn.addEventListener('click', () => {
+        // Pause the current audio and toggle buttons
+        audioElement.pause();
+        playBtn.style.display = 'inline';
+        pauseBtn.style.display = 'none';
+        currentlyPlaying = null; // Clear currently playing audio
+    });
+});
+
+
+
+  // Data for search links
+  const links = [
+  { keyword: "google", url: "https://www.google.com" },
+  { keyword: "github", url: "https://www.github.com" },
+  { keyword: "stackoverflow", url: "https://stackoverflow.com" },
+  { keyword: "tailwind", url: "https://tailwindcss.com" },
+  { keyword: "youtube", url: "https://www.youtube.com" }
+];
+
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const clearButton = document.getElementById('clearButton');
+
+// Function to perform search and display results dynamically
+function performSearch(query) {
+  const results = links.filter(link =>
+    link.keyword.toLowerCase().includes(query.toLowerCase())
+  );
+
+  if (results.length > 0) {
+    searchResults.innerHTML = results.map(result => `
+      <div class="result-item">
+        <a href="${result.url}" target="_blank">${result.keyword}</a>
+      </div>`).join('');
+    searchResults.classList.remove('hidden');
+  } else {
+    searchResults.innerHTML = '<p class="text-red-500">No results found.</p>';
+    searchResults.classList.remove('hidden');
+  }
+}
+
+// Event listener for input to update results dynamically
+searchInput.addEventListener('input', () => {
+  const query = searchInput.value.trim();
+  if (query) {
+    performSearch(query);
+  } else {
+    searchResults.classList.add('hidden');
+    searchResults.innerHTML = '';
+  }
+});
+
+// Clear input and results
+clearButton.addEventListener('click', () => {
+  searchInput.value = '';
+  searchResults.classList.add('hidden');
+  searchResults.innerHTML = '';
+});
+
+
+document.querySelectorAll('.carousel-item').forEach((carousel, index, carousels) => {
+    const prevButton = carousel.closest('.relative').querySelector('[data-carousel-prev]');
+    const nextButton = carousel.closest('.relative').querySelector('[data-carousel-next]');
+
+    let activeIndex = 0;
+
+    function updateCarousel() {
+        carousels.forEach((item, idx) => {
+            item.classList.toggle('active', idx === activeIndex);
+        });
+    }
+
+    prevButton.addEventListener('click', () => {
+        activeIndex = (activeIndex > 0) ? activeIndex - 1 : carousels.length - 1;
+        updateCarousel();
+    });
+
+    nextButton.addEventListener('click', () => {
+        activeIndex = (activeIndex + 1) % carousels.length;
+        updateCarousel();
+    });
+
+    updateCarousel();  // Set the initial active slide
+});
+
+
+  
+</script>
+   
+</body>
+</html>
